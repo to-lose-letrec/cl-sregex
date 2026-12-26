@@ -1,7 +1,7 @@
 (asdf:defsystem #:cl-sregex
   :description "Sam's structural regular expressions: a leftmost-longest NFA engine and the x/y/g/v command language over it. Lifted verbatim from vier (src/sam-regex.lisp, src/sam-structural.lisp)."
   :author "James"
-  :license "BSD-2-Clause"
+  :license "MIT"
   ;; NOTHING.  The core is deliberately dependency-free: a consumer that
   ;; wants only leftmost-longest matching -- window-title rules, say --
   ;; must not drag uiop and the ssam differential harness in with it.
@@ -20,7 +20,7 @@
 (asdf:defsystem #:cl-sregex/checks
   :description "The QA layer for #:cl-sregex: property generators and the differential battery against the ssam oracle. Loading pulls in uiop for the subprocess; the base #:cl-sregex system stays dependency-free."
   :author "James"
-  :license "BSD-2-Clause"
+  :license "MIT"
   :depends-on (#:cl-sregex #:uiop)
   :pathname "src/"
   :serial t

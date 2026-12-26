@@ -10,10 +10,12 @@
 ;;;;     `[...]' classes with ranges and `^' negation -- a NEGATED
 ;;;;     class does not match newline either ([^x]+ on "aa\nbb" gives
 ;;;;     two matches); `(...)' grouping; `|' alternation; `^' `$'
-;;;;     line anchors (bol: offset 0 or after a newline; eol: end of
-;;;;     text or before one); `\' quotes the next character, with
-;;;;     `\n' a literal newline -- so a pattern CAN match across
-;;;;     lines (a\nb wraps the seam).
+;;;;     line anchors (bol: offset 0 or after a newline; eol: before
+;;;;     a newline ONLY -- `$' does not hold at the end of a text with
+;;;;     no final newline, so a$ finds nothing in "ba"; sam's EOL case
+;;;;     reads the rune AT the position); `\' quotes the next
+;;;;     character, with `\n' a literal newline -- so a pattern CAN
+;;;;     match across lines (a\nb wraps the seam).
 ;;;;   - NO backreferences, NO counted repeats -- and therefore no
 ;;;;     submatch semantics at all: only the OVERALL span exists.
 ;;;;   - Preference is LEFTMOST-LONGEST (a|ab takes ab; aa* takes the
